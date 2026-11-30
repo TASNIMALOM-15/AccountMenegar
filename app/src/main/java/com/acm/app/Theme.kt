@@ -14,12 +14,15 @@ import androidx.compose.ui.unit.dp
 
 class Prefs private constructor(c: Context) {
     private val sp = c.getSharedPreferences("accora", Context.MODE_PRIVATE)
-    var mode by mutableIntStateOf(sp.getInt("mode", 0)); private set
-    var accent by mutableIntStateOf(sp.getInt("accent", 0)); private set
+    private var modeState by mutableIntStateOf(sp.getInt("mode", 0))
+val mode: Int get() = modeState
+    private var accentState by mutableIntStateOf(sp.getInt("accent", 0))
+val accent: Int get() = accentState
     var font by mutableIntStateOf(sp.getInt("font", 0)); private set
     var lock by mutableStateOf(sp.getBoolean("lock", false)); private set
     var secure by mutableStateOf(sp.getBoolean("secure", false)); private set
-    var startAdd by mutableStateOf(sp.getBoolean("startAdd", false)); private set
+    private var startAddState by mutableStateOf(sp.getBoolean("startAdd", false))
+val startAdd: Boolean get() = startAddState
     var quickAuto by mutableStateOf(sp.getBoolean("quickAuto", true)); private set
     val quick = mutableStateListOf<Long>().apply { addAll((sp.getString("quick", "") ?: "").split(",").mapNotNull { it.toLongOrNull() }) }
     val icons = mutableStateMapOf<Long, String>().apply {
@@ -43,12 +46,12 @@ class Prefs private constructor(c: Context) {
         if (key == null) icons.remove(id) else icons[id] = key
         sp.edit().putString("icons", icons.entries.joinToString(";") { "${it.key}:${it.value}" }).apply()
     }
-    fun setMode(v: Int) { mode = v; sp.edit().putInt("mode", v).apply() }
-    fun setAccent(v: Int) { accent = v; sp.edit().putInt("accent", v).apply() }
+    fun setMode(v: Int) { modeState = v; sp.edit().putInt("mode", v).apply() }
+    fun setAccent(v: Int) { accentState = v; sp.edit().putInt("accent", v).apply() }
     fun setFont(v: Int) { font = v; sp.edit().putInt("font", v).apply() }
     fun setLock(v: Boolean) { lock = v; sp.edit().putBoolean("lock", v).apply() }
     fun setSecure(v: Boolean) { secure = v; sp.edit().putBoolean("secure", v).apply() }
-    fun setStartAdd(v: Boolean) { startAdd = v; sp.edit().putBoolean("startAdd", v).apply() }
+    fun setStartAdd(v: Boolean) { startAddState = v; sp.edit().putBoolean("startAdd", v).apply() }
     companion object {
         @Volatile private var inst: Prefs? = null
         fun get(c: Context): Prefs = inst ?: synchronized(this) { inst ?: Prefs(c.applicationContext).also { inst = it } }
