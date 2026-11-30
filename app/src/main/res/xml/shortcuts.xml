@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut android:shortcutId="quick_add" android:enabled="true" android:icon="@drawable/ic_shortcut_add"
+        android:shortcutShortLabel="@string/short_add" android:shortcutLongLabel="@string/long_add">
+        <intent android:action="com.acm.app.QUICK_ADD" android:targetPackage="com.acm.app" android:targetClass="com.acm.app.MainActivity"/>
+    </shortcut>
+</shortcuts>
