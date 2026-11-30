@@ -20,7 +20,8 @@ val mode: Int get() = modeState
 val accent: Int get() = accentState
     var font by mutableIntStateOf(sp.getInt("font", 0)); private set
     var lock by mutableStateOf(sp.getBoolean("lock", false)); private set
-    var secure by mutableStateOf(sp.getBoolean("secure", false)); private set
+    private var secureState by mutableStateOf(sp.getBoolean("secure", false))
+val secure: Boolean get() = secureState
     private var startAddState by mutableStateOf(sp.getBoolean("startAdd", false))
 val startAdd: Boolean get() = startAddState
     var quickAuto by mutableStateOf(sp.getBoolean("quickAuto", true)); private set
@@ -50,7 +51,7 @@ val startAdd: Boolean get() = startAddState
     fun setAccent(v: Int) { accentState = v; sp.edit().putInt("accent", v).apply() }
     fun setFont(v: Int) { font = v; sp.edit().putInt("font", v).apply() }
     fun setLock(v: Boolean) { lock = v; sp.edit().putBoolean("lock", v).apply() }
-    fun setSecure(v: Boolean) { secure = v; sp.edit().putBoolean("secure", v).apply() }
+    fun setSecure(v: Boolean) { secureState = v; sp.edit().putBoolean("secure", v).apply() }
     fun setStartAdd(v: Boolean) { startAddState = v; sp.edit().putBoolean("startAdd", v).apply() }
     companion object {
         @Volatile private var inst: Prefs? = null
