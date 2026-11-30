@@ -141,9 +141,12 @@ fun AppearancePage(vm: AppVM, onBack: () -> Unit) {
                 }
             }
             Text("Font", Modifier.padding(top = 8.dp), fontWeight = FontWeight.Bold)
-            FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                FONTS.forEachIndexed { i, (l, _) -> FilterChip(p.font == i, { p.setFont(i) }, { Text(l) }) }
-            }
+FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+    for (i in FONTS.indices) {
+        val label = FONTS[i].first
+        FilterChip(p.font == i, { p.setFont(i) }, { Text(label) })
+    }
+}
             SwitchRow("Open app on Quick Add", p.startAdd) { p.setStartAdd(it) }
         }
     }
