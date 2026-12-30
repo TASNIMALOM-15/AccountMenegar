@@ -51,7 +51,7 @@ class ReviewWorker(c: Context, w: WorkerParameters) : CoroutineWorker(c, w) {
                 .setContentText("$due accounts have not been checked in ${p.reviewMonths} months")
                 .setContentIntent(pi).setAutoCancel(true).build()
             nm.notify(1001, n)
-            p.setLastNotify(now)
+            p.updateLastNotify(now)
         }
         return Result.success()
     }
@@ -75,7 +75,7 @@ object BackupJob {
         ctx.contentResolver.openOutputStream(f.uri)!!.use { it.write(json.toByteArray()) }
         dir.listFiles().filter { it.name?.startsWith("accora-backup-") == true }
             .sortedByDescending { it.lastModified() }.drop(7).forEach { it.delete() }
-        p.setLastBackup(System.currentTimeMillis())
+        p.updateLastBackup(System.currentTimeMillis())
         return "Backed up: ${f.name}"
     }
 }

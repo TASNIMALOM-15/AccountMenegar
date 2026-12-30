@@ -33,23 +33,23 @@ class Prefs private constructor(c: Context) {
     var backupUri by mutableStateOf(sp.getString("backupUri", "") ?: ""); private set
     var lastBackup by mutableLongStateOf(sp.getLong("lastBackup", 0L)); private set
     var lastNotify by mutableLongStateOf(sp.getLong("lastNotify", 0L)); private set
-    fun setReviewMonths(v: Int) { reviewMonths = v; sp.edit().putInt("reviewMonths", v).apply() }
-    fun setBackupFreq(v: Int) { backupFreq = v; sp.edit().putInt("backupFreq", v).apply() }
-    fun setBackupUri(v: String) { backupUri = v; sp.edit().putString("backupUri", v).apply() }
-    fun setLastBackup(v: Long) { lastBackup = v; sp.edit().putLong("lastBackup", v).apply() }
-    fun setLastNotify(v: Long) { lastNotify = v; sp.edit().putLong("lastNotify", v).apply() }
-    fun setQuickAuto(v: Boolean) { quickAuto = v; sp.edit().putBoolean("quickAuto", v).apply() }
+    fun updateReviewMonths(v: Int) { reviewMonths = v; sp.edit().putInt("reviewMonths", v).apply() }
+    fun updateBackupFreq(v: Int) { backupFreq = v; sp.edit().putInt("backupFreq", v).apply() }
+    fun updateBackupUri(v: String) { backupUri = v; sp.edit().putString("backupUri", v).apply() }
+    fun updateLastBackup(v: Long) { lastBackup = v; sp.edit().putLong("lastBackup", v).apply() }
+    fun updateLastNotify(v: Long) { lastNotify = v; sp.edit().putLong("lastNotify", v).apply() }
+    fun updateQuickAuto(v: Boolean) { quickAuto = v; sp.edit().putBoolean("quickAuto", v).apply() }
     fun setQuick(l: List<Long>) { quick.clear(); quick.addAll(l); sp.edit().putString("quick", l.joinToString(",")).apply() }
     fun setIcon(id: Long, key: String?) {
         if (key == null) icons.remove(id) else icons[id] = key
         sp.edit().putString("icons", icons.entries.joinToString(";") { "${it.key}:${it.value}" }).apply()
     }
-    fun setMode(v: Int) { mode = v; sp.edit().putInt("mode", v).apply() }
-    fun setAccent(v: Int) { accent = v; sp.edit().putInt("accent", v).apply() }
-    fun setFont(v: Int) { font = v; sp.edit().putInt("font", v).apply() }
-    fun setLock(v: Boolean) { lock = v; sp.edit().putBoolean("lock", v).apply() }
-    fun setSecure(v: Boolean) { secure = v; sp.edit().putBoolean("secure", v).apply() }
-    fun setStartAdd(v: Boolean) { startAdd = v; sp.edit().putBoolean("startAdd", v).apply() }
+    fun updateMode(v: Int) { mode = v; sp.edit().putInt("mode", v).apply() }
+    fun updateAccent(v: Int) { accent = v; sp.edit().putInt("accent", v).apply() }
+    fun updateFont(v: Int) { font = v; sp.edit().putInt("font", v).apply() }
+    fun updateLock(v: Boolean) { lock = v; sp.edit().putBoolean("lock", v).apply() }
+    fun updateSecure(v: Boolean) { secure = v; sp.edit().putBoolean("secure", v).apply() }
+    fun updateStartAdd(v: Boolean) { startAdd = v; sp.edit().putBoolean("startAdd", v).apply() }
     companion object {
         @Volatile private var inst: Prefs? = null
         fun get(c: Context): Prefs = inst ?: synchronized(this) { inst ?: Prefs(c.applicationContext).also { inst = it } }

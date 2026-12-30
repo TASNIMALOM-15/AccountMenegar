@@ -118,7 +118,7 @@ fun QuickAccessPage(vm: AppVM, onBack: () -> Unit) {
             SwitchRow("Auto (top 4 types by account count)", p.quickAuto) { auto ->
                 if (!auto && p.quick.isEmpty())
                     p.setQuick(active.sortedByDescending { t -> accounts.count { it.typeId == t.id } }.take(4).map { it.id })
-                p.setQuickAuto(auto)
+                p.updateQuickAuto(auto)
             }
             Text(if (p.quickAuto) "Turn off Auto to choose, order and re-icon cards." else "Hold & drag to reorder. Tap icon to change it.",
                 style = MaterialTheme.typography.labelSmall)
@@ -152,20 +152,20 @@ fun AppearancePage(vm: AppVM, onBack: () -> Unit) {
         Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text("Mode", fontWeight = FontWeight.Bold)
             FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                listOf("System", "Light", "Dark", "AMOLED black").forEachIndexed { i, l -> FilterChip(p.mode == i, { p.setMode(i) }, { Text(l) }) }
+                listOf("System", "Light", "Dark", "AMOLED black").forEachIndexed { i, l -> FilterChip(p.mode == i, { p.updateMode(i) }, { Text(l) }) }
             }
             Text("Accent color", Modifier.padding(top = 8.dp), fontWeight = FontWeight.Bold)
             FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                 ACCENTS.forEachIndexed { i, a ->
-                    FilterChip(p.accent == i, { p.setAccent(i) }, { Text(a.name) },
+                    FilterChip(p.accent == i, { p.updateAccent(i) }, { Text(a.name) },
                         leadingIcon = { Box(Modifier.size(14.dp).clip(CircleShape).background(a.seed)) })
                 }
             }
             Text("Font", Modifier.padding(top = 8.dp), fontWeight = FontWeight.Bold)
             FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                FONTS.forEachIndexed { i, (l, _) -> FilterChip(p.font == i, { p.setFont(i) }, { Text(l) }) }
+                FONTS.forEachIndexed { i, (l, _) -> FilterChip(p.font == i, { p.updateFont(i) }, { Text(l) }) }
             }
-            SwitchRow("Open app on Quick Add", p.startAdd) { p.setStartAdd(it) }
+            SwitchRow("Open app on Quick Add", p.startAdd) { p.updateStartAdd(it) }
         }
     }
 }
@@ -179,11 +179,11 @@ fun SecurityPage(vm: AppVM, onBack: () -> Unit) {
         Header("Security & Privacy", onBack)
         Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             SwitchRow("App lock (device screen lock / biometrics)", p.lock) {
-                if (!it) { p.setLock(false); msg = null }
-                else if (act?.canLock() == true) { p.setLock(true); msg = null }
+                if (!it) { p.updateLock(false); msg = null }
+                else if (act?.canLock() == true) { p.updateLock(true); msg = null }
                 else msg = "Set a screen lock in your device settings first."
             }
-            SwitchRow("Block screenshots & hide in recent apps", p.secure) { p.setSecure(it); act?.applySecure(it) }
+            SwitchRow("Block screenshots & hide in recent apps", p.secure) { p.updateSecure(it); act?.applySecure(it) }
             msg?.let { Text(it, color = MaterialTheme.colorScheme.error) }
             Text("Cards marked Sensitive are masked and excluded from search. Store password hints only, never real passwords.",
                 style = MaterialTheme.typography.bodySmall)
@@ -246,7 +246,7 @@ fun BackupPage(vm: AppVM, onBack: () -> Unit) {
     val pick = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocumentTree()) { uri ->
         if (uri != null) {
             ctx.contentResolver.takePersistableUriPermission(uri, Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_WRITE_URI_PERMISSION)
-            p.setBackupUri(uri.toString()); Jobs.sync(ctx)
+            p.updateBackupUri(uri.toString()); Jobs.sync(ctx)
         }
     }
     val fmt = remember { SimpleDateFormat("MMM d, yyyy HH:mm", Locale.getDefault()) }
@@ -262,7 +262,7 @@ fun BackupPage(vm: AppVM, onBack: () -> Unit) {
                             ContextCompat.checkSelfPermission(ctx, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
                             act?.skipLock = true; notif.launch(Manifest.permission.POST_NOTIFICATIONS)
                         }
-                        p.setReviewMonths(m); Jobs.sync(ctx)
+                        p.updateReviewMonths(m); Jobs.sync(ctx)
                     }, { Text(l) })
                 }
             }
@@ -272,7 +272,7 @@ fun BackupPage(vm: AppVM, onBack: () -> Unit) {
             OutlinedButton({ act?.skipLock = true; pick.launch(null) }) { Text("Choose folder") }
             FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                 listOf(0 to "Off", 1 to "Daily", 2 to "Weekly").forEach { (f, l) ->
-                    FilterChip(p.backupFreq == f, { p.setBackupFreq(f); Jobs.sync(ctx) }, { Text(l) })
+                    FilterChip(p.backupFreq == f, { p.updateBackupFreq(f); Jobs.sync(ctx) }, { Text(l) })
                 }
             }
             Button({
